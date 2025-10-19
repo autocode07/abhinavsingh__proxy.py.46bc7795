@@ -1224,7 +1224,8 @@ class HttpWebServerRoutePlugin(ABC):
 
     def handle_request(self, request: HttpParser) -> None:
         """Handle the request and serve response."""
-        raise NotImplementedError()
+        """TODO: Implement this function"""
+        pass
 
 
 def route(path: bytes, protocols: Optional[List[int]] = None) -> \

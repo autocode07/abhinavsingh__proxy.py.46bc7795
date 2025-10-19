@@ -1273,18 +1273,7 @@ class HttpWebServerPacFilePlugin(HttpWebServerRoutePlugin):
             self.client.flush()
 
     def cache_pac_file_response(self) -> None:
-        if self.config.pac_file:
-            try:
-                with open(self.config.pac_file, 'rb') as f:
-                    content = f.read()
-            except IOError:
-                content = bytes_(self.config.pac_file)
-            self.pac_file_response = build_http_response(
-                200, reason=b'OK', headers={
-                    b'Content-Type': b'application/x-ns-proxy-autoconfig',
-                    b'Connection': b'close'
-                }, body=content
-            )
+        pass
 
 
 class WebsocketFrame:

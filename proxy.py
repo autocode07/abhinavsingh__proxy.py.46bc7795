@@ -229,22 +229,9 @@ class TcpConnection(ABC):
         return sent
 
     @staticmethod
-    def new(addr: Tuple[str, int]) -> socket.socket:
-        try:
-            ip = ipaddress.ip_address(addr[0])
-            if ip.version == 4:
-                conn = socket.socket(
-                    socket.AF_INET, socket.SOCK_STREAM, 0)
-                conn.connect(addr)
-            else:
-                conn = socket.socket(
-                    socket.AF_INET6, socket.SOCK_STREAM, 0)
-                conn.connect((addr[0], addr[1], 0, 0))
-        except ValueError:
-            # Not a valid IP address, most likely its a domain name,
-            # try to establish dual stack IPv4/IPv6 connection.
-            conn = socket.create_connection(addr)
-        return conn
+    def new(addr: Tuple[str, int]) ->socket.socket:
+        """TODO: Implement this function"""
+        pass
 
 
 class TcpServerConnection(TcpConnection):
@@ -715,9 +702,10 @@ class HttpParser:
     # are also HttpParser objects, methods below were added to simplify developer API.
     ##########################################################################
 
-    def has_upstream_server(self) -> bool:
+    def has_upstream_server(self) ->bool:
         """Host field SHOULD be None for incoming local WebServer requests."""
-        return True if self.host is not None else False
+        """TODO: Implement this function"""
+        pass
 
 
 class ProtocolException(Exception):
@@ -1497,7 +1485,7 @@ class HttpWebServerPlugin(ProtocolHandlerPlugin):
         return [], []
 
 
-class ProtocolHandler(threading.Thread):
+class ProtocolHandler():
     """HTTP, HTTPS, HTTP2, WebSockets protocol handler.
 
     Accepts `Client` connection object and manages ProtocolHandlerPlugin invocations.

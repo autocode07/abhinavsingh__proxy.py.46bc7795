@@ -214,7 +214,8 @@ class TcpConnection(ABC):
         return len(self.buffer)
 
     def has_buffer(self) -> bool:
-        return self.buffer_size() > 0
+        """TODO: Implement this function"""
+        return False
 
     def queue(self, data: bytes) -> int:
         self.buffer += data

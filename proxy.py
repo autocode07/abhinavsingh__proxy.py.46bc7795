@@ -411,13 +411,6 @@ class Worker(multiprocessing.Process):
 class ChunkParser:
     """HTTP chunked encoding response parser."""
 
-    def __init__(self) -> None:
-        self.state = chunkParserStates.WAITING_FOR_SIZE
-        self.body: bytes = b''  # Parsed chunks
-        self.chunk: bytes = b''  # Partial chunk received
-        # Expected size of next following chunk
-        self.size: Optional[int] = None
-
     def parse(self, raw: bytes) -> None:
         more = True if len(raw) > 0 else False
         while more:

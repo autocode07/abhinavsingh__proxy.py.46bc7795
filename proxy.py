@@ -251,8 +251,9 @@ class TcpServerConnection(TcpConnection):
     """Establishes connection to upstream server."""
 
     def __init__(self, host: str, port: int):
+        """TODO: Implement this function"""
         super().__init__(tcpConnectionTypes.SERVER)
-        self.addr: Tuple[str, int] = (host, int(port))
+        self.addr: Tuple[str, int] = (host, port)
         self._conn: Optional[Union[ssl.SSLSocket, socket.socket]] = None
 
     @property
@@ -499,27 +500,7 @@ def build_http_pkt(line: List[bytes],
 
 
 def find_http_line(raw: bytes) -> Tuple[Optional[bytes], bytes]:
-    """Finds first line of request ending in CRLF.
-
-    If no CRLF is found, line is None.
-    Also returns pending buffer after received line of request."""
-    pos = raw.find(CRLF)
-    if pos == -1:
-        return None, raw
-    line = raw[:pos]
-    rest = raw[pos + len(CRLF):]
-    return line, rest
-
-
-class HttpParser:
-    """HTTP request/response parser."""
-
-    def __init__(self, parser_type: int) -> None:
-        self.type: int = parser_type
-        self.state: int = httpParserStates.INITIALIZED
-
-        # Raw bytes as passed to parse(raw) method and its total size
-        self.bytes: bytes = b''
+    """Finds f self.bytes: bytes = b''
         self.total_size: int = 0
 
         # Buffer to hold unprocessed bytes
@@ -734,9 +715,10 @@ class ProtocolException(Exception):
 class HttpRequestRejected(ProtocolException):
     """Generic exception that can be used to reject the client requests.
 
-    Connections can either be dropped/closed or optionally an
-    HTTP status code can be returned."""
-
+    def has_upstream_server(self) ->bool:
+        """Host field SHOULD be None for incoming local WebServer requests."""
+        """TODO: Implement this function"""
+        pass
     def __init__(self,
                  status_code: Optional[int] = None,
                  reason: Optional[bytes] = None,
